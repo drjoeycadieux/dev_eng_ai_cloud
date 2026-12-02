@@ -1,0 +1,59 @@
+{
+  "name": "localai-desktop",
+  "version": "1.0.0",
+  "description": "A private, local-first AI desktop application",
+  "license": "MIT",
+  "author": "LocalAI",
+  "type": "commonjs",
+  "main": "dist/main/index.js",
+  "scripts": {
+    "dev": "npm run build:main && concurrently -k \"vite --host 127.0.0.1\" \"npm run dev:electron\"",
+    "dev:electron": "wait-on tcp:5173 && cross-env NODE_ENV=development electron .",
+    "build:main": "tsc -p tsconfig.main.json",
+    "build": "npm run build:main && tsc -p tsconfig.json --noEmit && vite build",
+    "package": "npm run build && electron-builder",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "test": "tsx --test tests/**/*.test.ts"
+  },
+  "build": {
+    "appId": "com.localai.desktop",
+    "productName": "LocalAI",
+    "files": [
+      "dist/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release"
+    }
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "concurrently": "^10.0.7",
+    "cross-env": "^10.1.0",
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "wait-on": "^9.5.1"
+  },
+  "dependencies": {
+    "csv-parse": "^7.0.3",
+    "drizzle-orm": "^0.45.4",
+    "lucide-react": "^1.85.0",
+    "mammoth": "^1.13.0",
+    "pdf-parse": "^2.4.5",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "rehype-highlight": "^7.0.2",
+    "remark-gfm": "^4.0.1",
+    "sqlite": "^5.1.1",
+    "sqlite3": "^6.0.1",
+    "zustand": "^5.1.0"
+  }
+}
